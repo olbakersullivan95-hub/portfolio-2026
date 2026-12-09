@@ -34,6 +34,11 @@ const forwardParagraphs     = isV2 && data.whatICarryForward ? data.whatICarryFo
 function isVideo(src: string) {
   return src.endsWith('.mp4') || src.endsWith('.webm');
 }
+
+// ── att-stadium: wayfinding reference photo carousel (replaces static img[1]) ──
+const wayfindingImages = slug === 'att-stadium'
+  ? Array.from({ length: 20 }, (_, i) => `/images/projects/att-stadium/wayfinding/wf-${String(i + 1).padStart(2, '0')}.webp`)
+  : [];
 ---
 
 <Base title={data.title} description={data.subtitle} activePage="portfolio">
@@ -112,7 +117,24 @@ function isVideo(src: string) {
           {/* Row 1: img[1] (1:1, 2-col, offset) + The moment (2-col) */}
           {data.images[1] && (
             <div class="csb2-img1">
-              {isVideo(data.images[1].src) ? (
+              {slug === 'att-stadium' ? (
+                <div class="wf-carousel" id="wf-carousel">
+                  <div class="wf-carousel__viewport">
+                    <div class="wf-carousel__track" id="wf-track">
+                      {wayfindingImages.map((src, i) => (
+                        <div class="wf-carousel__item">
+                          <img src={src} alt={`Wayfinding reference photo ${i + 1}`} loading={i < 2 ? 'eager' : 'lazy'} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="wf-carousel__arrows">
+                    <button class="wf-carousel__arrow wf-carousel__arrow--prev" aria-label="Previous" id="wf-prev">←</button>
+                    <span class="wf-carousel__count" id="wf-count">1 / {wayfindingImages.length}</span>
+                    <button class="wf-carousel__arrow wf-carousel__arrow--next" aria-label="Next" id="wf-next">→</button>
+                  </div>
+                </div>
+              ) : isVideo(data.images[1].src) ? (
                 <video autoplay loop muted playsinline style="width:100%;display:block;">
                   <source src={data.images[1].src.replace(/\.(webm|mp4)$/, '.mp4')} type="video/mp4" />
                   <source src={data.images[1].src.replace(/\.(webm|mp4)$/, '.webm')} type="video/webm" />
@@ -150,7 +172,7 @@ function isVideo(src: string) {
             )}
           </div>
           {data.images[2] && (
-            <div class="csb2-img2">
+            <div class:list={['csb2-img2', { 'csb2-img2--compact': slug === 'att-stadium' }]}>
               {isVideo(data.images[2].src) ? (
                 <div class="video-spotlight">
                   <video class="video-spotlight__video" autoplay loop muted playsinline style="width:100%;display:block;">
@@ -417,6 +439,32 @@ function isVideo(src: string) {
     offset = Math.min(max, offset + getItemWidth());
     track.style.transform = `translateX(-${offset}px)`;
   });
+
+  // ── Wayfinding mini-carousel (att-stadium) ──
+  const wfTrack   = document.getElementById('wf-track') as HTMLElement | null;
+  const wfPrev    = document.getElementById('wf-prev');
+  const wfNext    = document.getElementById('wf-next');
+  const wfCountEl = document.getElementById('wf-count');
+
+  if (wfTrack) {
+    const wfItems = Array.from(wfTrack.children);
+    const wfTotal = wfItems.length;
+    let wfIndex = 0;
+
+    function wfRender() {
+      wfTrack!.style.transform = `translateX(-${wfIndex * 100}%)`;
+      if (wfCountEl) wfCountEl.textContent = `${wfIndex + 1} / ${wfTotal}`;
+    }
+
+    wfPrev?.addEventListener('click', () => {
+      wfIndex = (wfIndex - 1 + wfTotal) % wfTotal;
+      wfRender();
+    });
+    wfNext?.addEventListener('click', () => {
+      wfIndex = (wfIndex + 1) % wfTotal;
+      wfRender();
+    });
+  }
 
   // ── Video spotlight: click to go fullscreen ──
   document.querySelectorAll<HTMLButtonElement>('[data-video-fullscreen-trigger]').forEach((btn) => {

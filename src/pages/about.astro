@@ -2,14 +2,14 @@
 import Base from '../layouts/Base.astro';
 
 const tiles = [
-  '/images/personal/photo-1.webp',
-  '/images/personal/photo-2.webp',
-  '/images/personal/photo-3.webp',
-  '/images/personal/photo-4.webp',
-  '/images/writing/writing-1.webp',
-  '/images/writing/writing-2.webp',
-  '/images/writing/writing-3.webp',
-  '/images/writing/writing-4.webp',
+  { src: '/images/personal/photo-1.webp', alt: 'Two friends at a diner booth window, afternoon light through leaves outside' },
+  { src: '/images/personal/photo-2.webp', alt: 'Black and white portrait, chin resting on hand, eyes looking up and away' },
+  { src: '/images/personal/photo-3.webp', alt: 'Close-up of shattered blue glass vessels on a pale surface' },
+  { src: '/images/personal/photo-4.webp', alt: 'Red brick building corner against a blue sky with scattered clouds' },
+  { src: '/images/writing/writing-1.webp', alt: 'Detail of a hand-inked crosshatch pattern on linen' },
+  { src: '/images/writing/writing-2.webp', alt: 'Detail of dense black ink strokes crossing in diagonal lines on linen' },
+  { src: '/images/writing/writing-3.webp', alt: 'Detail of a repeating diamond lattice pattern in black ink on linen' },
+  { src: '/images/writing/writing-4.webp', alt: 'Detail of loose branching ink strokes on textured linen' },
 ];
 ---
 
@@ -47,9 +47,9 @@ const tiles = [
     </div>
 
     <div class="about-tiles">
-      {tiles.map((src) => (
+      {tiles.map((tile) => (
         <div class="about-tile">
-          <img src={src} alt="" loading="lazy" decoding="async" />
+          <img src={tile.src} alt={tile.alt} loading="lazy" decoding="async" />
         </div>
       ))}
     </div>

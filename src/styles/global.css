@@ -404,6 +404,84 @@ img { display: block; width: 100%; }
   transform: scale(1.12);
 }
 
+/* Compact variant: shrinks a tall portrait demo to ~75% size (AT&T Stadium) */
+.csb2-img2--compact .video-spotlight {
+  max-width: 75%;
+  margin: 0 auto;
+}
+.csb2-img2--compact .video-spotlight__veil {
+  background: radial-gradient(
+    circle at center,
+    rgba(0,0,0,0) 0,
+    rgba(0,0,0,0) 43px,
+    rgba(0,0,0,0.5) 44px,
+    rgba(0,0,0,0.5) 100%
+  );
+}
+.csb2-img2--compact .video-spotlight__btn {
+  width: 86px;
+  height: 86px;
+}
+.csb2-img2--compact .video-spotlight__arrow {
+  width: 35px;
+  height: 35px;
+}
+
+/* ── Wayfinding mini-carousel (att-stadium), mirrors the bottom project carousel ── */
+.wf-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.wf-carousel__viewport {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.wf-carousel__track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.wf-carousel__item {
+  flex: 0 0 100%;
+  line-height: 0;
+}
+
+.wf-carousel__item img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.wf-carousel__arrows {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+}
+
+.wf-carousel__arrow {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: var(--text-body);
+  color: var(--ink);
+  padding: 20px 25px;
+  margin: -20px -25px;
+  line-height: 1;
+}
+
+.wf-carousel__arrow:hover { opacity: 0.5; }
+
+.wf-carousel__count {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  letter-spacing: 0.03em;
+}
+
 /* ── Asymmetric narrative grid ── */
 .cs-body-grid {
   display: grid;
